@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>James Russell Roofing — Memphis, TN</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#1f2937;background:#fff7ed;line-height:1.5}
+.banner{background:#ea580c;color:#fff;text-align:center;padding:18px 14px;font-weight:800;font-size:clamp(22px,5vw,38px)}
+.banner small{display:block;font-size:16px}.sticker{text-align:center;background:#fff;padding:10px;font-weight:700}
+header{background:#7c2d12;color:#fff;padding:18px}.wrap{max-width:1050px;margin:auto;padding:0 18px}
+.logo{font-size:30px;font-weight:900}.logo span{opacity:.75;font-size:20px}nav a{color:#fff;margin-right:16px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;padding:34px 0}@media(max-width:760px){.hero{grid-template-columns:1fr}}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.05;margin:8px 0}.stars{color:#b45309;font-size:22px;font-weight:800}
+.btn{display:inline-block;background:#ea580c;color:#fff;padding:14px 20px;border-radius:8px;text-decoration:none;font-weight:800;border:0;cursor:pointer}
+.card{background:#fff;border-radius:14px;padding:20px;box-shadow:0 8px 28px #0002}
+.chat{height:300px;overflow:auto;border:1px solid #e5e7eb;border-radius:10px;padding:12px;background:#fff}
+.msg{margin:8px 0;padding:10px 12px;border-radius:12px;max-width:88%}.bot{background:#fff7ed}.me{background:#fef3c7;margin-left:auto}
+textarea{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:8px;margin:8px 0;font:inherit}
+.chips button{margin:4px;padding:8px 12px;border-radius:999px;border:1px solid #7c2d12;background:#fff;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;padding:24px 0}
+footer{background:#7c2d12;color:#fff;padding:26px 0;margin-top:30px}.sticky{position:sticky;bottom:0;background:#fff;padding:10px;text-align:center;box-shadow:0 -4px 18px #0002}
+</style></head><body>
+<div class="banner">$99 ONE-TIME — NO MONTHLY<small>Custom domain included</small></div>
+<div class="sticker">This is what you get after the purchase 👇</div>
+<header><div class="wrap"><div class="logo">James Russell Roofing <span>& Restorations</span></div><nav><a href="#book">Book service</a><a href="#services">Services</a><a href="#areas">Areas</a><a href="tel:+19014441231">(901) 444-1231</a></nav></div></header>
+<main class="wrap"><section class="hero"><div>
+<div class="stars">★★★★★ 4.9 · 146 reviews</div><h1>Memphis roofing you can book at night and on weekends, too.</h1><p>Family-owned by Jaime and Chris Byram since 2018. Residential and commercial roofing, storm damage help and restoration across the Mid-South.</p><p><strong>Hours:</strong> Mon–Fri 8:00am–5:00pm · Book online anytime</p>
+<a class="btn" href="tel:+19014441231">Call (901) 444-1231</a></div>
+<div class="card" id="book"><h2>Book service</h2><p>Tell us what is happening — no phone tag, even after hours.</p>
+<div class="chat" id="chat"></div><div class="chips" id="chips"></div>
+<textarea id="input" rows="2" placeholder="Type here..."></textarea>
+<button class="btn" id="send" style="width:100%">Send</button></div></section>
+<section id="services"><h2>Services</h2><div class="grid"><div class="card"><h3>Residential Roofing</h3><p>Roof repair and replacement for Memphis-area homes.</p></div><div class="card"><h3>Commercial Roofing</h3><p>Roofing for commercial buildings across the Mid-South.</p></div><div class="card"><h3>Storm Damage & Insurance Claims</h3><p>Help after storm damage, including insurance-claim roofing work.</p></div><div class="card"><h3>Gutters, Chimneys & Flashing</h3><p>Gutter repair, chimney and flashing repair, and skylight repair.</p></div></div></section>
+<section id="areas" class="card"><h2>Service areas</h2><p>Memphis, Germantown, Bartlett, Collierville, Cordova, Arlington, Millington, Lakeland and 21 Mid-South communities across Shelby, Fayette, Tipton, Lauderdale and Haywood counties, plus DeSoto County, MS.</p><p>6584 Poplar Ave, Floor 2, Memphis, TN 38138</p></section></main>
+<footer><div class="wrap">James Russell Roofing · Memphis, TN · (901) 444-1231</div></footer>
+<div class="sticky"><a class="btn" href="#book">Book online</a> <a class="btn" href="tel:+19014441231">Call now</a></div>
+<script>
+const chat=document.getElementById('chat'),input=document.getElementById('input'),chips=document.getElementById('chips');let step=0,data={};
+const startChips=["Roof leak", "Storm damage", "Free estimate", "Gutter repair"];
+function add(t,who='bot'){let d=document.createElement('div');d.className='msg '+who;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function setChips(l){chips.innerHTML='';l.forEach(x=>{let btn=document.createElement('button');btn.textContent=x;btn.onclick=()=>{input.value=x;send()};chips.appendChild(btn)})}
+function ask(){const q=["Hi, I'm Jaime and Chris's booking assistant. What do you need help with today?","How urgent is it?","What time works best for you?","What's your name?","What's the best phone number to reach you?"];add(q[step]);setChips(step==0?startChips:step==1?['Emergency','Today if possible','This week']:step==2?['Morning','Afternoon','Evening','First available']:[])}
+function send(){let v=input.value.trim();if(!v)return;add(v,'me');input.value='';data[['job','urgency','time','name','phone'][step]]=v;step++;
+if(step<5){setTimeout(ask,250)}else{chips.innerHTML='';add(`You're booked in, ${data.name}. Job: ${data.job}. Urgency: ${data.urgency}. Preferred time: ${data.time}. We will confirm at ${data.phone}.`);
+let body=encodeURIComponent(`New booking lead\nJob: ${data.job}\nUrgency: ${data.urgency}\nTime: ${data.time}\nName: ${data.name}\nPhone: ${data.phone}`);
+let a=document.createElement('a');a.className='btn';a.style.marginTop='10px';a.textContent='Send this lead by email';a.href=`mailto:jrmidsouthroofing@gmail.com?subject=${encodeURIComponent('New booking lead — '+data.name)}&body=${body}`;chat.appendChild(a);}}
+document.getElementById('send').onclick=send;input.addEventListener('keydown',e=>{if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();send()}});ask();
+</script></body></html>
